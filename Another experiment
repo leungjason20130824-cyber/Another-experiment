@@ -1,0 +1,26 @@
+```lua                                                  -- Blox Fruit Hack Script                               -- Auto Kill, Kill Aura, Fast Attack
+local player = game.Players.LocalPlayer                 local character = player.Character or                   player.CharacterAdded:Wait()                            local humanoid =                                        character:WaitForChild("Humanoid")                      local attackPart                                        = character:WaitForChild("Right Arm")
+local function autoKill()                                   for _, enemy in                                     pairs(game.Workspace:GetChildren()) do                          if enemy:IsA("Model") and                       enemy:FindFirstChild("Humanoid") then                               local enemyHumanoid =                       enemy:FindFirstChild("Humanoid")                                    if enemyHumanoid.Health > 0 then
+humanoid:MoveTo(enemy.HumanoidRootPart.Position)                        wait(0.2)                                               attackPart:BreakJoints()                            end                                                 end                                                 end                                                 end
+local function killAura()                                   for _, enemy in                                     pairs(game.Workspace:GetChildren()) do                          if enemy:IsA("Model") and                       enemy:FindFirstChild("Humanoid") then                               local enemyHumanoid =                       enemy:FindFirstChild("Humanoid")
+            if enemyHumanoid.Health > 0 then
+
+humanoid:MoveTo(enemy.HumanoidRootPart.Position)
+                wait(0.2)
+                attackPart:BreakJoints()
+            end
+        end
+    end
+end
+
+local function fastAttack()
+    while true do
+
+humanoid:MoveTo(game.Players:GetPlayerFromCharacterhumanoid:MoveTo(game.Players:GetPlayerFromCaracter(character).Character.HumanoidRootPart.Position)
+        wait(0.2)
+        attackPart:BreakJoints()
+        wait(0.5)
+    end
+end
+
+game:GetService("UserInputService").InputBegan:Conngame:GetService("UserInputService").InputBegan:Connect(function(input, gameProcessed)                                    if not gameProcessed then                                   if input.KeyCode ==                             Enum.KeyCode.LeftControl then                                       autoKill()                                          elseif input.KeyCode ==                         Enum.KeyCode.LeftShift then                                         killAura()                                          elseif input.KeyCode ==                         Enum.KeyCode.LeftAlt then                                           fastAttack()                                        end                                                 end                                                 end)                                                                                                            fastAttack()                                            ```
